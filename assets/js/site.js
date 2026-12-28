@@ -43,7 +43,7 @@
     nav.classList.toggle('away', d > 0 && y > innerHeight * .5 && !document.body.classList.contains('nav-open'));
   }
   addEventListener('scroll', stick, { passive: true }); stick();
-  function menu(open) { document.body.classList.toggle('nav-open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close site links' : 'Open site links'); }
+  function menu(open) { if (open) nav.classList.remove('away'); document.body.classList.toggle('nav-open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Close site links' : 'Open site links'); }
   burger.addEventListener('click', function () { menu(!document.body.classList.contains('nav-open')); });
   $$('.nav-links a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { menu(false); burger.focus(); } });
@@ -220,8 +220,13 @@
       col.append(head, sky); row.append(col); cols.push(col);
     });
     var H = 1, cur = null, hover = null;
-    function size() { H = $('.sky', row).offsetHeight; cols.forEach(function (c) { c.style.setProperty('--cx', c.offsetLeft + 'px'); }); }
-    new ResizeObserver(size).observe(row); size();
+    function size() {
+      H = $('.sky', row).offsetHeight; cols.forEach(function (c) { c.style.setProperty('--cx', c.offsetLeft + 'px'); });
+      var lead = cols[0].offsetLeft, step = cols[1].offsetLeft - lead, wide = cols[0].offsetWidth, room = view.clientWidth - lead; // on a phone the last swipe also lands on whole days
+      row.style.paddingRight = matchMedia('(max-width:860px)').matches ? Math.max(0, room - Math.max(1, Math.floor((room + step - wide) / step)) * step + step - wide) + 'px' : '';
+    }
+    function fit() { evs.forEach(function (e) { var li = e.li, t = $$('b,span,em', li).pop(); li.classList.remove('tight'); if (t.getBoundingClientRect().bottom > li.getBoundingClientRect().bottom - 2) li.classList.add('tight'); }); } // nothing in a block may run past its edge
+    new ResizeObserver(function () { size(); fit(); }).observe(row); size(); if (document.fonts) document.fonts.ready.then(fit);
     function paint(h) {
       var y = (h - A) / (Z - A) * H, s = days.style, li = SKY.light(Math.min(h, set + .2));
       s.setProperty('--ly', y.toFixed(1) + 'px'); s.setProperty('--sx', (view.scrollLeft + view.clientWidth * (view.scrollWidth > view.clientWidth + 2 ? .5 : 3.5 / 7)).toFixed(1) + 'px');
@@ -239,7 +244,7 @@
       var r = $('.sky', row).getBoundingClientRect(), to = A + Math.max(0, Math.min(1, ((hover === null ? innerHeight * .6 : hover) - r.top) / H)) * (Z - A);
       cur = cur === null ? to : cur + (to - cur) * (1 - Math.exp(-dt / 130)); paint(cur);
     });
-    if (view.scrollWidth > view.clientWidth + 2) { var tc = cols.filter(function (c) { return c.classList.contains('today'); })[0]; view.scrollLeft = tc.offsetLeft; }
+    if (view.scrollWidth > view.clientWidth + 2) { var tc = cols.filter(function (c) { return c.classList.contains('today'); })[0]; view.scrollLeft = tc.offsetLeft - cols[0].offsetLeft; }
   })();
 
   /* ---------- favorites under the patio umbrella ---------- */

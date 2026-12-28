@@ -97,6 +97,7 @@ input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:10
 .beam{position:absolute;left:0;right:0;top:-1px;height:2px;translate:0 var(--ly);background:#fff;opacity:.75;transition:opacity .3s}.ends .beam,.ends .days-now{opacity:0}
 .ev{--in:calc(4px + var(--lv)*4px);position:absolute;left:var(--in);right:var(--in);top:calc(var(--f)*var(--hh) + 2px + var(--lv)*4px);height:calc(var(--d)*var(--hh) - 4px - var(--lv)*4px);padding:clamp(3px,.42vw,6px) clamp(7px,.75vw,12px);padding-top:calc(var(--skip,0)*var(--hh) + clamp(3px,.42vw,6px));border-radius:clamp(10px,1.1vw,16px);overflow:hidden;line-height:1.12;color:var(--c);background:color-mix(in srgb,#134b55 calc(100% - var(--lv)*38%),#04262d);transition:background .4s,color .4s,box-shadow .6s}
 .ev b,.ev span,.ev em{display:block}.ev b{font-size:clamp(14px,1.15vw,17px);font-weight:800;letter-spacing:-.012em}.ev span{font-size:clamp(13px,1vw,15px);font-weight:600}.ev em{margin-top:3px;font-size:clamp(13px,.98vw,15px);font-style:normal;font-weight:550}
+.ev.tight{line-height:1.04}.ev.tight b{font-size:13.5px;letter-spacing:-.02em}.ev.tight span,.ev.tight em{font-size:13px;margin-top:0}
 .ev.short{display:grid;align-content:center;padding-block:0;line-height:1.06}.ev.short b{font-size:15px}.ev.short span{font-size:13.5px}
 .ev.lit{background:var(--c);color:var(--ink);box-shadow:0 0 26px color-mix(in srgb,var(--c) 45%,transparent)}
 .ev.strike{animation:strike .75s linear}@keyframes strike{0%,14%,30%,38%{opacity:.4}6%,20%,34%,60%,100%{opacity:1}52%{opacity:.7}}
@@ -187,6 +188,7 @@ input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:10
 
 @media(max-width:1400px){.days{--head:94px}.col-head p{white-space:normal;font-size:14px}}
 @media(max-width:1240px){.days{--hh:46px}.ev em{margin-top:2px}}
+@media(min-width:861px) and (max-width:1000px){.ev.short b{font-size:13px;letter-spacing:-.035em;white-space:nowrap}}
 @media(max-width:1000px){
   .week-head{grid-template-columns:minmax(0,1fr)}
   .nav{gap:20px}.nav-links{gap:20px}
@@ -230,14 +232,14 @@ input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:10
 @media(max-width:860px){
   .nav-toggle{width:48px;height:48px;padding:0;display:grid;place-items:center}
   .dial .link{min-height:44px;margin:-4px 0 -8px}
-  .days-row{grid-template-columns:repeat(7,118px)}.col-head h3{font-size:20px}
+  .days-view{scroll-snap-type:x mandatory}.days-row{grid-template-columns:repeat(7,122px)}.ev.short b{font-size:14.5px}.ev.short span{font-size:13px}.col-head h3{font-size:20px}
   .favs{display:block;padding-top:44px}.favs-copy{display:grid;grid-template-rows:auto minmax(calc(min(66vw,420px) - 84px),auto)}
   .favs-copy h2{font-size:min(10.200vw,60px);line-height:1.050;max-width:min-content}.favs-copy>p:not(.fav-note){max-width:calc(49vw - var(--pad));margin:12px 0 18px;font-size:17px}
   .favs-shade{position:absolute;top:34px;right:-15vw;width:min(66vw,420px);margin:0;z-index:-1}.favs-shade b{font-size:min(8vw,50px)}
   .when li:nth-child(-n+2) h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .visit .acts{display:flex;flex-wrap:wrap;gap:10px}.visit .acts .btn{flex:1 1 auto;padding:0 16px;text-align:center;justify-content:center}
   .foot-row a{display:inline-block;padding:9px 0}
-  .nav.stuck{padding-block:8px}.nav-toggle{background:rgb(6 52 59/.52)}.nav.stuck .nav-toggle,.nav-open .nav-toggle{background:rgb(255 255 255/.18)}
+  .nav-open .nav{transform:none;transition:none}.nav.stuck{padding-block:8px}.nav-toggle{background:rgb(6 52 59/.52)}.nav.stuck .nav-toggle,.nav-open .nav-toggle{background:rgb(255 255 255/.18)}
   .ways button{padding:0 13px;font-size:15px}
   .nav-links{justify-content:flex-start;gap:0;padding-top:max(88px,13svh);background:linear-gradient(#06343b 34%,#0c4a53 62%,#2c7a7d 71.800%,#0a4149 72%,#052b32);overflow:hidden}
   .nav-links>a{position:relative;z-index:1;padding:7px 0;font-size:min(12.500vw,7svh,60px);line-height:1.120;opacity:0;translate:-26px 0;transition:opacity .3s,translate .5s cubic-bezier(.2,.9,.3,1),background-size .3s}

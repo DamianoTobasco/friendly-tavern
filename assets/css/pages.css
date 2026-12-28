@@ -140,6 +140,7 @@ body{background:var(--lagoon)}.menu,.about{overflow-x:clip}.nb{white-space:nowra
   .card{grid-template-columns:minmax(0,1fr);rotate:0deg}.card-to{order:-1}.card-msg{grid-row:auto;border:0;margin:0 20px;padding:14px 0 24px}.card-msg textarea{min-height:200px;height:200px}.card-send{padding:0 20px 26px}.mark{width:230px}
 }
 @media(max-width:520px){.dock a:nth-of-type(2) b{width:5.300em}}
+@media(max-width:350px){.items b{white-space:normal;max-width:5em;text-align:right;line-height:1.2}}
 @media(orientation:landscape) and (max-height:500px){ /* a phone on its side */
   .gap-say{top:calc(var(--line,50%) + 14px);font-size:18px}.gap-say .btn{margin-top:8px;font-size:16px}
   .walk-pin{min-height:0}.sign{left:57%;margin-left:0;top:22px;width:min(37vw,66svh)}.sign i{height:16svh}.walk-say{bottom:62px;height:auto}.walk-say p{font-size:17px}.walk-say>header,.tale li{max-width:min(31em,56vw)}.years{bottom:4px}
