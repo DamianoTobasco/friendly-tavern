@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friendly Tavern | Tiki bar and restaurant in Redington Shores, FL</title>
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<meta name="robots" content="noindex">
+<meta name="description" content="Breakfast, burgers, grouper and a world famous tiki hut on Gulf Boulevard in Redington Shores. Live music, karaoke, bingo and trivia every week. Since 1947.">
+<meta name="theme-color" content="#06343b">
+<meta property="og:title" content="Friendly Tavern | Tiki bar and restaurant in Redington Shores, FL">
+<meta property="og:description" content="Breakfast, burgers, grouper and a world famous tiki hut on Gulf Boulevard in Redington Shores. Live music, karaoke, bingo and trivia every week. Since 1947.">
+<meta property="og:image" content="https://damianotobasco.github.io/friendly-tavern/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A flamingo in front of the setting sun, standing in the Gulf between the words Friendly Tavern">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Friendly Tavern", "telephone": "+1 727 201 4445", "foundingDate": "1947", "servesCuisine": ["American", "Seafood", "Bar food"], "address": {"@type": "PostalAddress", "streetAddress": "18121 Gulf Boulevard", "addressLocality": "Redington Shores", "addressRegion": "FL", "postalCode": "33708", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 27.833248, "longitude": -82.833158}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "00:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "01:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "01:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "00:00"}], "hasMenu": "menu.html"}</script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <a class="nav-mark" href="index.html"><img src="assets/img/wordmark-light.svg" alt="Friendly Tavern home" width="184" height="23"></a>
+  <div class="nav-links">
+    <a href="menu.html">Menu</a>
+    <a href="#week">This week</a>
+    <a href="about.html">Our story</a>
+    <a href="#visit">Visit</a>
+    <div class="nav-more"><img src="assets/img/flamingo.svg" alt="" width="980" height="1355" loading="lazy"><img src="assets/img/flamingo.svg" alt="" width="980" height="1355" loading="lazy"><p class="status" data-status></p><a href="tel:+17272014445">727.201.4445</a></div>
+  </div>
+  <button class="btn nav-order" type="button" data-soon="Preview only: the DoorDash ordering link plugs in here when the site goes live.">Order online</button>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Open site links"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path class="w" d="M3 8.5q3.670-4 7.330 0t7.330 0 7.330 0"/><path class="w" d="M3 15q3.670-4 7.330 0t7.330 0 7.330 0"/><path class="w" d="M3 21.500q3.670-4 7.330 0t7.330 0 7.330 0"/><path class="x" d="M7 7L21 21M21 7L7 21"/></svg></button>
+</nav>
+<header class="hero" id="top">
+  <canvas id="gulf" aria-hidden="true"></canvas>
+  <div class="hero-flat" aria-hidden="true"><img src="assets/img/flamingo.svg" alt=""><img src="assets/img/wordmark-light.svg" alt=""></div>
+  <div class="flock" aria-hidden="true"></div>
+  <svg class="palm palm-r" data-art="palmA" aria-hidden="true"></svg>
+  <svg class="palm palm-l" data-art="palmA" aria-hidden="true"></svg>
+  <div class="hero-ui">
+    <div class="hero-say">
+      <h1><span class="vh">Friendly Tavern, tiki bar and restaurant in Redington Shores, Florida. </span>Welcome, stranger.</h1>
+      <p>Good food, cold drinks and a world famous tiki hut on Gulf Boulevard. Now serving breakfast.</p>
+      <div class="acts"><a class="btn" href="menu.html">See the menu</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Friendly+Tavern+18121+Gulf+Blvd+Redington+Shores+FL+33708">Get directions</a></div>
+    </div>
+    <div class="dial">
+      <div class="dial-now" aria-live="off"><output id="hour-time" for="hour">5:20 PM</output><p id="hour-what"></p></div>
+      <div class="dial-bar">
+        <input id="hour" type="range" min="8" max="25" step="0.05" value="17.5" aria-label="Time of day over the Gulf">
+        
+      </div>
+      <div class="dial-scale" aria-hidden="true"><span style="left:0">8 AM</span><span id="mark-set">Sunset</span><span style="left:100%">1 AM</span></div>
+      <button id="hour-now" class="link" type="button" aria-pressed="false">Show it right now</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="week" id="week">
+  <svg class="tide tide-lagoon" data-tide="rise" aria-hidden="true"></svg>
+  <div class="week-head"><h2>This week at the tavern</h2><p>Live music four days, karaoke two nights, bingo, trivia and a jukebox for the gaps.</p></div>
+  <div class="days" id="days">
+    <div class="days-axis" aria-hidden="true"></div>
+    <div class="days-view"><ol class="days-row"></ol></div>
+  </div>
+</section>
+<section class="favs">
+  <svg class="tide tide-pink" data-tide aria-hidden="true"></svg>
+  <div class="favs-copy">
+    <h2>Friendly Favorites</h2>
+    <p>The dishes that get a flamingo next to their name on our menu.</p>
+    <ul id="fav-list"></ul>
+    <p class="fav-note" id="fav-note"></p>
+    <a class="btn ink" href="menu.html">See the full menu</a>
+  </div>
+  <div class="favs-shade" aria-hidden="true"><svg id="umbrella" viewBox="-335 -335 670 670"></svg><i></i><b id="fav-price"></b></div>
+</section>
+<section class="hut" id="tiki">
+  <svg class="awning" aria-hidden="true" width="100%" height="84"></svg>
+  <div class="hut-pin">
+    <canvas class="hut-sky" aria-hidden="true"></canvas>
+    <div class="hut-pic" role="img" aria-label="The thatched tiki hut at Friendly Tavern behind its wooden railing, with a palm tree beside it. The light goes from afternoon to sunset to night as you scroll.">
+      <img class="hut-day" src="assets/img/hut-day.webp" width="1800" height="1181" alt=""><img class="hut-gold" src="assets/img/hut-gold.webp" width="1600" height="1050" alt=""><img class="hut-night" src="assets/img/hut-night.webp" width="1400" height="919" alt="">
+    </div>
+    <img class="hut-pic hut-lights" src="assets/img/hut-lights.webp" width="1600" height="1050" alt="">
+    <div class="hut-say">
+      <h2>Our world famous tiki hut</h2>
+      <div class="hut-notes">
+        <p class="on">All year round you’ll find locals and visitors alike sitting under the hut. It opens at 9 AM Monday to Friday and 8 AM on weekends.</p>
+        <p>There’s plenty of seating here and on the patio next to it, and nothing better than a relaxed spot to soak up the sun and some fresh air.</p>
+        <p>Then the lights come on. Karaoke is Friday and Saturday from 9 PM, with late night eats until close.</p>
+      </div>
+    </div>
+    <p class="hut-time" aria-hidden="true"></p>
+  </div>
+</section>
+<section class="since" id="since">
+  <svg class="tide tide-siding" data-tide aria-hidden="true"></svg>
+  <div class="since-pin">
+    <h2>On this strip since 1947</h2>
+    <div class="board"><div class="slats" role="img" aria-label="A roadside billboard that turns from a painted Alibi Eats sign, to an old color photo of Friendly Tavern with Sandwiches, Beer and Wine signs, to the tavern today"></div></div>
+    <div class="since-say">
+      <p class="year" aria-hidden="true"></p>
+      <ol class="when">
+        <li class="on"><h3>1947</h3><p>We open our doors as The Alibi Eats, on the “Redington Strip” of the Pinellas County beaches.</p></li>
+        <li><h3>1955</h3><p>The small fishing town of Redington Shores is established. It’s still our home today.</p></li>
+        <li><h3>Early 1980s</h3><p>New owners, a new concept and a new name. Friendly Tavern is born.</p></li>
+        <li><h3>Today</h3><p>Great food, good times, amazing sunset views and the world famous tiki bar.</p></li>
+      </ol>
+      <p class="sunsets"><b></b> sunsets since we opened</p>
+      <a class="btn ghost" href="about.html">Read our story</a>
+    </div>
+    <div class="road" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="visit" id="visit">
+  <svg class="tide tide-gulf" data-tide aria-hidden="true"></svg>
+  <div class="map">
+    <canvas class="map-sea" aria-hidden="true"></canvas>
+    <canvas class="map-land" role="img" aria-label="Map of Gulf Boulevard in Redington Shores, with the tavern on the east side of the road, a short way from the beach"></canvas>
+    <div class="map-tags" aria-hidden="true"></div>
+    <div class="pin" aria-hidden="true"><i></i><span><img src="assets/img/flamingo.svg" width="980" height="1355" alt=""></span></div>
+    <figure class="spot"><img src="assets/img/patio.webp" width="1600" height="1592" alt="The front patio with fringed pink and white umbrellas and a wooden sign reading Welcome Stranger" loading="lazy"><figcaption>Look for the pink umbrellas</figcaption></figure>
+    <a class="osm" href="https://www.openstreetmap.org/copyright">Map data © OpenStreetMap contributors</a>
+  </div>
+  <div class="visit-where">
+    <h2><span>18121</span> Gulf Boulevard</h2>
+    <p>Redington Shores, Florida 33708</p>
+    <div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Friendly+Tavern+18121+Gulf+Blvd+Redington+Shores+FL+33708">Get directions</a><a class="btn line" href="tel:+17272014445">Call 727.201.4445</a></div>
+    <div class="ways">
+      <h3>Drive in from</h3>
+      <div><button type="button" data-way="north" aria-pressed="false">Park Boulevard</button><button type="button" data-way="south" aria-pressed="false">Tom Stuart Causeway</button></div>
+      <p role="status" hidden></p>
+    </div>
+    <p class="status" data-status></p>
+    <dl class="hours" data-hours></dl>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <svg class="tide tide-night" data-tide aria-hidden="true"></svg>
+  <canvas data-scene="foot" aria-hidden="true"></canvas>
+  <p class="foot-bye">Thanks for stopping by, friend!</p>
+  <div class="foot-row">
+    <p>18121 Gulf Boulevard<br>Redington Shores, Florida 33708</p>
+    <p><a href="tel:+17272014445">727.201.4445</a><br><span data-status></span></p>
+    <p><a href="https://www.instagram.com/Friendlytavernflorida">Instagram</a><br><a href="https://www.facebook.com/profile.php?id=61573690291345">Facebook</a></p>
+    <p>© <span data-year>2026</span> Friendly Tavern Florida</p>
+  </div>
+</footer>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/water.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/map.js"></script>
+<script src="assets/js/lower.js"></script>
+</body>
+</html>
